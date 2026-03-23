@@ -1,3 +1,5 @@
 pytesseract
 openai
 python-dotenv
+zeroconf
+bleak
