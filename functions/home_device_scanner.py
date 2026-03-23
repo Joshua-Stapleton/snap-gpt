@@ -239,8 +239,18 @@ def scan_bluetooth(duration: float = 5.0) -> list[DiscoveredDevice]:
         return asyncio.run(_ble_scan(duration))
     except RuntimeError:
         # Already inside an event loop (e.g. Jupyter)
-        loop = asyncio.get_event_loop()
-        return loop.run_until_complete(_ble_scan(duration))
+        try:
+            loop = asyncio.get_event_loop()
+            return loop.run_until_complete(_ble_scan(duration))
+        except Exception as e:
+            print(f"[bluetooth] Scan failed: {e}")
+            return []
+    except FileNotFoundError:
+        print("[bluetooth] No Bluetooth adapter / D-Bus available – skipping")
+        return []
+    except Exception as e:
+        print(f"[bluetooth] Scan failed: {e}")
+        return []
 
 
 # ---------------------------------------------------------------------------
